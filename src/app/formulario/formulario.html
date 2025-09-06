@@ -1,25 +1,81 @@
-<h2>Registro</h2>
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
+  <div class="row w-100 justify-content-center">
+    <div class="col-lg-5 col-md-7 col-sm-9">
+      <div class="form-card">
+        <div class="form-header"></div>
+        <div class="form-body">
+          <h2 class="form-title">
+            <i class="fas fa-star me-2"></i>Crear Cuenta
+          </h2>
+          
+          <form (ngSubmit)="onSubmit()" #ngForm="ngForm" class="form">
+            <!-- Campo Nombre -->
+            <div class="form-floating mb-3">
+              <input 
+                type="text" 
+                class="form-control" 
+                id="nombre" 
+                name="nombre"
+                [(ngModel)]="usuario.nombre" 
+                placeholder="Nombre"
+                required>
+              <label for="nombre">
+                <i class="fas fa-user me-2"></i>Nombre completo
+              </label>
+            </div>
 
-<form (ngSubmit)="onSubmit()" #f="ngForm" class="form">
-  <label>
-    Nombre
-    <input type="text" name="nombre" [(ngModel)]="usuario.nombre" required />
-  </label>
+            <!-- Campo Email -->
+            <div class="form-floating mb-3">
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email"
+                [(ngModel)]="usuario.email" 
+                placeholder="Email"
+                required>
+              <label for="email">
+                <i class="fas fa-envelope me-2"></i>Correo electrónico
+              </label>
+            </div>
 
-  <label>
-    Email
-    <input type="email" name="email" [(ngModel)]="usuario.email" required />
-  </label>
+            <!-- Campo Contraseña -->
+            <div class="form-floating mb-4">
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                name="password"
+                [(ngModel)]="usuario.password" 
+                placeholder="Contraseña"
+                required>
+              <label for="password">
+                <i class="fas fa-lock me-2"></i>Contraseña
+              </label>
+            </div>
 
-  <label>
-    Contraseña
-    <input type="password" name="password" [(ngModel)]="usuario.password" required />
-  </label>
+            <!-- Botón Submit -->
+            <div class="d-grid">
+              <button 
+                type="submit" 
+                class="btn btn-primary btn-lg"
+                [disabled]="ngForm.invalid">
+                <i class="fas fa-paper-plane me-2"></i>Registrarse ahora
+              </button>
+            </div>
+          </form>
 
-  <button type="submit" [disabled]="f.invalid">Enviar</button>
-</form>
-
-<p *ngIf="enviado">✅ Enviado: {{ usuario | json }}</p>
-
+          <!-- Mensaje de debug -->
+          <div class="debug-info mt-4" *ngIf="usuario">
+            <p class="text-muted text-center small">
+              <i class="fas fa-info-circle me-1"></i>
+              Datos enviados: {{ usuario | json }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 
