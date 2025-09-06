@@ -1,0 +1,25 @@
+<h2>Registro</h2>
+
+<form (ngSubmit)="onSubmit()" #f="ngForm" class="form">
+  <label>
+    Nombre
+    <input type="text" name="nombre" [(ngModel)]="usuario.nombre" required />
+  </label>
+
+  <label>
+    Email
+    <input type="email" name="email" [(ngModel)]="usuario.email" required />
+  </label>
+
+  <label>
+    Contraseña
+    <input type="password" name="password" [(ngModel)]="usuario.password" required />
+  </label>
+
+  <button type="submit" [disabled]="f.invalid">Enviar</button>
+</form>
+
+<p *ngIf="enviado">✅ Enviado: {{ usuario | json }}</p>
+
+
+
